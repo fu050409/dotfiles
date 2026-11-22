@@ -1,6 +1,6 @@
 # 共享 Agent Skills
 
-`agent-skills` egg 只部署 `yolk.rhai` 里 `targets` 明确列出的技能。每个目标都是 `~/.agents/skills` 下一个独立的技能目录，而不是整个 `skills` 目录。当前仅管理 `himalaya`，其他技能仍由原安装方式管理。
+`agent-skills` egg 只部署 `yolk.rhai` 里 `targets` 明确列出的技能。每个目标都是 `~/.agents/skills` 下一个独立的技能目录，而不是整个 `skills` 目录。其他技能仍由原安装方式管理。
 
 ## 加入一个技能
 

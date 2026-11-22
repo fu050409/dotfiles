@@ -3,6 +3,7 @@ export let eggs = #{
     "agent-skills": #{
         targets: #{
             himalaya: "~/.agents/skills/himalaya",
+            "project-context": "~/.agents/skills/project-context",
         },
         enabled: true,
         strategy: "put",
