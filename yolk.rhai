@@ -4,6 +4,7 @@ export let eggs = #{
         targets: #{
             himalaya: "~/.agents/skills/himalaya",
             "project-context": "~/.agents/skills/project-context",
+            "engineering-defaults": "~/.agents/skills/engineering-defaults",
         },
         enabled: true,
         strategy: "put",
