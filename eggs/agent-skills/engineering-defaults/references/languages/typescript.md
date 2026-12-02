@@ -4,7 +4,7 @@
 
 Use pnpm for web frontend dependencies. Prefer Bun for dependency management in pure TypeScript CLIs.
 
-Choose one linting and formatting setup: Biome for both, or Oxlint for linting and Oxfmt for formatting. Use two-space indentation and single quotes. Name `.ts` and `.tsx` files in kebab-case, for example `user-profile.tsx`.
+Choose one linting and formatting setup: Biome for both, or Oxlint for linting and Oxfmt for formatting. Use `tsrs` for TypeScript type checking and compilation. Use two-space indentation and single quotes. Name `.ts` and `.tsx` files in kebab-case, for example `user-profile.tsx`.
 
 ## React pages
 
@@ -16,4 +16,4 @@ Store shareable filters and page numbers in the URL so opening the link restores
 
 ## Frontend checks before committing
 
-Run linting, formatting checks, and TypeScript type checks before every commit. Add production builds, behavior tests, and browser end-to-end tests as the change warrants.
+Run linting, formatting checks, and TypeScript type checks (`tsrs --noEmit`) before every commit. Add production builds, behavior tests, and browser end-to-end tests as the change warrants.
