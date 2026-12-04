@@ -1,0 +1,27 @@
+{
+  "editor": {
+    "font": "Maple Mono NF CN",
+    "size": 12,
+    "wordWrap": false
+  },
+  "terminal": {
+    "enabled": true,
+    "size": 14,
+    "verticalTabs": false,
+    "position": "right"
+  },
+  "git": {
+    "enabled": true
+  },
+  "ai": {
+    "protocol": "responses"
+  },
+  "remote": {
+    "enabled": true
+  },
+  "keyboard": {
+    "keymap": "vscode"
+  },
+  "lightTheme": "veil-snow",
+  "darkTheme": "winc-night"
+}

@@ -47,5 +47,18 @@ export let eggs = #{
         targets: "~/.config/niri",
         enabled: SYSTEM.platform == "Linux",
         strategy: "merge",
-    }
+    },
+    winc: #{
+        targets: #{
+            "config.json": if SYSTEM.platform == "Mac OS" {
+                "~/Library/Application Support/winc/config.json"
+            } else if SYSTEM.platform == "Windows" {
+                "~/AppData/Roaming/winc/config.json"
+            } else {
+                "~/.config/winc/config.json"
+            },
+        },
+        enabled: true,
+        strategy: "put",
+    },
 }
