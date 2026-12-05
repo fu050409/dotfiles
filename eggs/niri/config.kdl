@@ -272,9 +272,10 @@ layout {
 // spawn-at-startup "waybar"
 spawn-sh-at-startup "xrdb -merge ~/.Xresources && xprop -root -format _XWAYLAND_GLOBAL_OUTPUT_SCALE 32c -set _XWAYLAND_GLOBAL_OUTPUT_SCALE 1.5"
 spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri & /usr/lib/xdg-desktop-portal-hyprland"
+spawn-at-startup "swayidle" "-w" "timeout" "300" "systemctl --user start fomalhaut-lock.service" "lock" "systemctl --user start fomalhaut-lock.service" "before-sleep" "systemctl --user start fomalhaut-lock.service"
 spawn-at-startup "fcitx5" "-d"
-spawn-at-startup "qs" "-c" "noctalia-shell"
-spawn-at-startup "clip-bridge"
+spawn-at-startup "noctalia"
+// spawn-at-startup "clip-bridge"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -372,10 +373,11 @@ binds {
     Ctrl+Alt+T hotkey-overlay-title="Open a Terminal: rio-terminal" { spawn "rio"; }
     // Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+E hotkey-overlay-title="Open file explorer: Dolphin" { spawn-sh "dolphin ~"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Super+L hotkey-overlay-title="Lock the Screen: fomalhaut-lock" { spawn "systemctl" "--user" "start" "fomalhaut-lock.service"; }
 
     // Core Noctalia binds
-    Alt+Space { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
+    Alt+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -613,9 +615,9 @@ binds {
     // Print { screenshot; }
     // Ctrl+Print { screenshot-screen; }
     // Alt+Print { screenshot-window; }
-    Ctrl+Alt+A { screenshot; }
-    Ctrl+Alt+P { screenshot-screen; }
-    Ctrl+Alt+W { screenshot-window; }
+    Ctrl+Alt+A { spawn "noctalia" "msg" "screenshot-region" "--annotate"; }
+    Ctrl+Alt+P { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+    Ctrl+Alt+W { spawn "noctalia" "msg" "screenshot-window"; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -658,6 +660,7 @@ layer-rule {
 }
 
 environment {
+    TERMINAL "alacritty"
     // Locale
     LANG "zh_CN.UTF-8"
     // Qt
